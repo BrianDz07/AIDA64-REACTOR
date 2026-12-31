@@ -1,0 +1,13 @@
+# Generated binaries, caches, logs and machine-specific configuration
+*.exe
+*.dll
+*.pdb
+*.log
+*.zip
+*.bak
+backup*/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

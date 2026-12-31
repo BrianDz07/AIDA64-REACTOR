@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090911">
+  <title>REACTOR // TELEMETRY</title>
+  <link rel="stylesheet" href="style.css?v=1.4">
+</head>
+<body>
+  <main class="dashboard" id="dashboard">
+    <header class="masthead">
+      <div class="brand"><span class="sigil" aria-hidden="true">R</span><div><h1><span id="deviceName">REACTOR</span><span class="slash"> //</span> <span class="reactor-word" id="projectWord">TELEMETRY</span></h1><p id="eventBanner">HARDWARE TELEMETRY</p></div></div>
+      <div class="head-right"><div class="connection waiting" id="connection"><span class="status-dot"></span><span id="connectionText">WAITING</span></div><button id="motionToggle" type="button" class="icon-button" aria-label="Reduce animation" title="Reduce animation"><span aria-hidden="true">Ⅱ</span></button></div>
+    </header>
+
+    <section class="core-shell panel" aria-label="Live peak load reactor">
+      <div class="core-heading"><span>REACTOR CORE</span><span id="coreMode">NO DATA</span></div>
+      <div class="core-art"><canvas id="reactorCanvas" aria-hidden="true"></canvas><div class="core-readout"><div id="coreValue" class="core-number">—<small>%</small></div><div class="core-caption">PEAK LOAD</div></div></div>
+      <div class="core-foot"><span class="core-key"><i class="dot violet"></i> CPU <strong id="coreCpu">—</strong></span><div class="fps-primary" aria-label="Game frame rate"><strong id="fps">—</strong><span>FPS <small id="fpsSource">NO SIGNAL</small></span></div><span class="core-key"><i class="dot cyan"></i> GPU <strong id="coreGpu">—</strong></span></div>
+    </section>
+
+    <section class="panel metric-card cpu" aria-labelledby="cpuTitle">
+      <div class="panel-heading"><div><h2 id="cpuTitle">CPU</h2><p>PROCESSOR</p></div><span class="node-dot"></span></div>
+      <div class="main-reading"><span id="cpuTemp">—</span><sup>°C</sup></div>
+      <div class="load-row"><span>UTILIZATION</span><b id="cpuLoad">—%</b></div><div class="load-track"><div id="cpuBar" class="load-fill"></div></div>
+      <div class="trend"><canvas id="cpuChart" aria-label="CPU utilization history"></canvas><span>60s</span></div>
+      <div class="details"><div><span>Clock</span><b id="cpuClock">—</b></div><div><span>Power</span><b id="cpuPower">—</b></div><div class="cooling-row"><span>CPU fan</span><b><i class="fan" id="cpuFanIcon"></i><span id="cpuFan">—</span></b></div></div>
+    </section>
+
+    <section class="panel metric-card gpu" aria-labelledby="gpuTitle">
+      <div class="panel-heading"><div><h2 id="gpuTitle">GPU</h2><p id="gpuLabel">GRAPHICS · AUTO</p></div><div class="gpu-controls"><button id="referenceOpen" class="reference-button" type="button" title="Set stock-clock reference" aria-label="Set GPU stock-clock reference">REF</button><button id="gpuCycle" class="tiny-button" type="button" title="Change GPU" aria-label="Change GPU" hidden>↔</button><span class="node-dot"></span></div></div>
+      <div class="main-reading"><span id="gpuTemp">—</span><sup>°C</sup></div>
+      <div class="load-row"><span>UTILIZATION</span><b id="gpuLoad">—%</b></div><div class="load-track"><div id="gpuBar" class="load-fill"></div></div>
+      <div class="trend"><canvas id="gpuChart" aria-label="GPU utilization history"></canvas><span>60s</span></div>
+      <div class="details gpu-details"><div><span>Clock</span><b id="gpuClock">—</b></div><div><span>Peak clock</span><b id="gpuPeak">—</b></div><div class="oc-row"><span>Δ MHz (%)</span><b id="gpuDelta" title="Current clock minus your configured stock reference">Set ref.</b></div><div><span>VRAM used</span><b id="gpuVram">—</b></div><div class="cooling-row"><span>GPU fan</span><b><i class="fan" id="gpuFanIcon"></i><span id="gpuFan">—</span></b></div></div>
+    </section>
+
+    <section class="panel metric-card system" aria-labelledby="systemTitle">
+      <div class="panel-heading"><div><h2 id="systemTitle">SYSTEM</h2><p>MEMORY &amp; COOLING</p></div><span class="node-dot"></span></div>
+      <div class="system-memory"><div class="main-reading"><span id="ramLoad">—</span><sup>%</sup></div><div class="memory-side"><span>RAM</span><b id="ramUsed">—</b></div></div>
+      <div class="load-track"><div id="ramBar" class="load-fill"></div></div>
+      <div class="details system-details"><div><span>RAM clock</span><b id="ramClock">—</b></div><div><span>Board temp</span><b id="boardTemp">—</b></div><div><span>Drive max</span><b id="driveTemp">—</b></div><div class="cooling-row"><span>Case fan</span><b><i class="fan" id="caseFanIcon"></i><span id="caseFan">—</span></b></div></div>
+    </section>
+
+    <footer class="footline"><span id="sourceText">LOCAL / WAITING FOR AIDA64</span><span id="lastUpdate">—</span><button id="demoToggle" type="button" class="text-button">Preview animation</button></footer>
+  </main>
+  <div class="overlay" id="referenceOverlay" hidden>
+    <section class="ref-dialog" role="dialog" aria-modal="true" aria-labelledby="refTitle">
+      <h2 id="refTitle">GPU clock reference</h2>
+      <p id="refExplain">Enter the manufacturer's stock boost clock in MHz. The delta compares live clock speed to this reference; it does not detect an active overclock profile.</p>
+      <form id="referenceForm">
+        <label for="refInput">Stock reference (MHz)</label>
+        <input id="refInput" type="number" inputmode="numeric" min="100" max="10000" step="1" placeholder="e.g. 2500" required>
+        <div class="ref-actions"><button id="referenceClear" type="button">Clear</button><button id="referenceCancel" type="button">Cancel</button><button type="submit" class="primary">Save</button></div>
+      </form>
+    </section>
+  </div>
+  <noscript>REACTOR requires JavaScript to display live telemetry.</noscript>
+  <script src="app.js?v=1.4"></script>
+</body>
+</html>
