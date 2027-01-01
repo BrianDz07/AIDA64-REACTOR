@@ -5,6 +5,12 @@
 REACTOR is an independent Windows-to-browser sensor dashboard. It reads AIDA64 shared memory locally, serves a lightweight responsive interface, and animates a containment core in real time as CPU and GPU workloads change.
 
 
+## Download
+
+**[Download AIDA64-REACTOR (ZIP)](https://github.com/BrianDz07/AIDA64-REACTOR/archive/refs/heads/main.zip)**
+
+Extract the entire ZIP on your Windows PC. This is a source package: review and double-click `Build.cmd` to compile the application locally, then run `Start REACTOR.cmd`. See the quick start below for AIDA64 and phone setup. AIDA64 is not included; no precompiled installer is provided.
+
 ## Features
 
 - Responsive portrait and landscape dashboard for a dedicated Android or iOS browser display.
